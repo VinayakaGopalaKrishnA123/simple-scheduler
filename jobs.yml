@@ -1,0 +1,24 @@
+jobs:
+  - name: data_extract
+    command: "echo 'Extracting data from source...' && sleep 2"
+    interval: 10
+
+  - name: data_transform
+    command: "echo 'Transforming raw data...' && sleep 1"
+    interval: 10
+    dependencies:
+      - data_extract
+
+  - name: data_load
+    command: "echo 'Loading data to warehouse...'"
+    interval: 10
+    dependencies:
+      - data_transform
+
+  - name: cleanup_logs
+    command: "echo 'Cleaning up old logs...'"
+    interval: 15
+
+  - name: fail_test
+    command: "ls /non_existent_directory"
+    interval: 20
